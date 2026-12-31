@@ -239,6 +239,9 @@
         <button data-tab="entry" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-crimson text-white shadow-sm">
           १. डेटा प्रविष्टि
         </button>
+        <button data-tab="estimate-req" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100">
+          २. लागत अनुमान माग पत्र
+        </button>
         <button data-tab="market" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100">
           २. बजार दर / उ.वा. संघ
         </button>
@@ -413,53 +416,54 @@
               <input id="officeContact" type="text" class="doc-input" value="" placeholder="इमेल / सम्पर्क नं.">
             </div>
 
-            <!-- Fiscal Year & Program Fields (Requested by User!) -->
-            <div class="sm:col-span-2 p-3 bg-amber-50/70 rounded-xl border border-amber-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Hidden fields to preserve JS compatibility -->
+            <input id="budgetCode" type="hidden" value="">
+            <input id="showFyInLetterhead" type="checkbox" checked class="hidden">
+            <input id="docDate" type="hidden" value="">
+            <input id="patraNo" type="hidden" value="">
+            <input id="chalaniNo" type="hidden" value="">
+            <input id="recordStatus" type="hidden" value="draft">
+
+            <!-- Fiscal Year & Program Fields -->
+            <div class="sm:col-span-2 p-3 bg-amber-50/70 rounded-xl border border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-amber-900 mb-1">आर्थिक वर्ष (आ.व.) *</label>
                 <input id="fiscalYear" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: २०८३/०८४">
               </div>
               <div>
-                <label class="block text-xs font-bold text-amber-900 mb-1">खर्च शीर्षक / बजेट कोड (ऐच्छिक)</label>
-                <input id="budgetCode" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: २२३११">
+                <label class="block text-xs font-bold text-amber-900 mb-1">स्वीकृत योजना / कार्यक्रमको नाम (ऐच्छिक)</label>
+                <input id="programName" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: कार्यालय सञ्चालन तथा प्रशासनिक खर्च">
               </div>
-              <div class="flex items-end pb-1">
-                <label class="flex items-center gap-2 text-xs font-semibold text-amber-900 cursor-pointer">
-                  <input id="showFyInLetterhead" type="checkbox" checked class="w-4 h-4 accent-navy">
-                  <span>लेटरहेडमा आ.व. देखाउने</span>
-                </label>
-              </div>
-              <div class="sm:col-span-3">
-                <label class="block text-xs font-bold text-amber-900 mb-1">स्वीकृत योजना / कार्यक्रमको नाम (ऐच्छिक — पत्र र टिप्पणीमा स्वतः जोडिने)</label>
-                <input id="programName" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: कार्यालय सञ्चालन तथा प्रशासनिक खर्च / विद्यालय भवन मर्मत योजना">
-              </div>
-              <p class="sm:col-span-3 text-[11px] text-amber-800">
+              <p class="sm:col-span-2 text-[11px] text-amber-800">
                 पत्र तथा टिप्पणीमा देखिने वाक्यांश: <strong id="program-clause-preview">स्वीकृत योजना/कार्यक्रम</strong> अनुसार...
               </p>
             </div>
 
+            <!-- Plan Name, Approved Amount, and Level -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">सामान्य मिति (वि.सं.)</label>
-              <input id="docDate" type="text" class="doc-input" value="" placeholder="२०८३/०९/०७">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">योजनाको नाम</label>
+              <input id="planName" type="text" class="doc-input" value="" placeholder="योजनाको नाम">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">प.सं. (पत्र संख्या)</label>
-              <input id="patraNo" type="text" class="doc-input" value="" placeholder="२०८३/०८४">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">योजनाको स्वीकृत रकम (रु.)</label>
+              <input id="planBudget" type="number" min="0" class="doc-input" value="" placeholder="स्वीकृत रकम">
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">च.नं. (चलानी नं.)</label>
-              <input id="chalaniNo" type="text" class="doc-input" value="" placeholder="चलानी नं.">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">खरिद अवस्था (Status)</label>
-              <select id="recordStatus" class="doc-input font-semibold">
-                <option value="draft">मस्यौदा (Draft)</option>
-                <option value="in_progress">प्रक्रियामा (In Progress)</option>
-                <option value="approved">स्वीकृत (Approved)</option>
-                <option value="completed">सम्पन्न / दाखिला (Completed)</option>
-                <option value="paid">भुक्तानी भएको (Paid)</option>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">कुन स्तरीय हो (पालिकामा राख्ने)</label>
+              <select id="planLevel" class="doc-input">
+                <option value="">-- स्तरीय छान्नुहोस् --</option>
+                <option value="गाउँपालिका स्तरीय">गाउँपालिका स्तरीय</option>
+                <option value="अध्यक्ष स्तरीय">अध्यक्ष स्तरीय</option>
+                <option value="उपाध्यक्ष स्तरीय">उपाध्यक्ष स्तरीय</option>
+                <option value="वडा नं. १ स्तरीय">वडा नं. १ स्तरीय</option>
+                <option value="वडा नं. २ स्तरीय">वडा नं. २ स्तरीय</option>
+                <option value="वडा नं. ३ स्तरीय">वडा नं. ३ स्तरीय</option>
+                <option value="वडा नं. ४ स्तरीय">वडा नं. ४ स्तरीय</option>
+                <option value="वडा नं. ५ स्तरीय">वडा नं. ५ स्तरीय</option>
+                <option value="वडा नं. ६ स्तरीय">वडा नं. ६ स्तरीय</option>
               </select>
             </div>
+
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-600 mb-1">खरिद कार्यको शीर्षक / प्रयोजन</label>
               <input id="procurementTitle" type="text" class="doc-input" value="" placeholder="खरिद कार्यको शीर्षक / प्रयोजन">
@@ -468,10 +472,6 @@
               <label class="block text-xs font-semibold text-slate-600 mb-1">खरिद विधि / प्रकार (दफा ४१ / नियम ८५)</label>
               <select id="procurementType" class="doc-input">
                 <option value="goods_works">मालसामान / निर्माण कार्य (नियम ८५)</option>
-                <option value="auth_service">कम्पनी वा आधिकारिक सर्भिस सेन्टरबाट गरिने मर्मतसम्भार (लागू हुने दफा/नियम पुष्टि गर्नुपर्ने)</option>
-                <option value="it">सूचना प्रविधि प्रणाली मर्मतसम्भार / अद्यावधिक / प्राविधिक सहायता (नियम ५५(१)(क२), रु. ५ लाखसम्म)</option>
-                <option value="domestic_25">नेपालमा उत्पादित स्वदेशी मालसामान (विशेष व्यवस्था / नियम १७)</option>
-                <option value="emarket">सरकारी ई-मार्केटप्लेस खरिद (दफा ६क., नियम ६६क.)</option>
               </select>
             </div>
             <div>
@@ -514,53 +514,82 @@
           <div class="space-y-3">
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div class="text-xs font-bold text-navy">१. खरिद समिति</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">संयोजक / प्रमुख (नाम र पद)</label>
-                  <input id="procChair" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम, पद" value="">
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">सदस्यहरू (नाम र पद, अल्पविरामले छुट्याउनुहोस्)</label>
-                  <input id="procMembers" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम र पद" value="">
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">सदस्य-सचिव (नाम र पद)</label>
-                  <input id="procSec" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम, पद" value="">
-                </div>
+              <div class="grid grid-cols-12 gap-2 text-[10px] font-semibold text-slate-500 px-1">
+                <div class="col-span-4">नाम</div>
+                <div class="col-span-4">पद</div>
+                <div class="col-span-4">समितिको पद</div>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="procChairName" type="text" oninput="syncCommitteeField('procChair')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम">
+                <input id="procChairPost" type="text" oninput="syncCommitteeField('procChair')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="संयोजक / प्रमुख" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="procChair" type="hidden" value="">
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="procMembersName" type="text" oninput="syncCommitteeField('procMembers')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम (अल्पविरामले छुट्याउनुहोस्)">
+                <input id="procMembersPost" type="text" oninput="syncCommitteeField('procMembers')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="सदस्य" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="procMembers" type="hidden" value="">
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="procSecName" type="text" oninput="syncCommitteeField('procSec')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम">
+                <input id="procSecPost" type="text" oninput="syncCommitteeField('procSec')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="सदस्य-सचिव" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="procSec" type="hidden" value="">
               </div>
             </div>
+
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div class="text-xs font-bold text-navy">२. मूल्याङ्कन समिति</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">संयोजक (नाम र पद)</label>
-                  <input id="evalChair" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम, पद" value="">
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">सदस्यहरू (नाम र पद)</label>
-                  <input id="evalMembers" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम र पद" value="">
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">सदस्य-सचिव (नाम र पद)</label>
-                  <input id="evalSec" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम, पद" value="">
-                </div>
+              <div class="grid grid-cols-12 gap-2 text-[10px] font-semibold text-slate-500 px-1">
+                <div class="col-span-4">नाम</div>
+                <div class="col-span-4">पद</div>
+                <div class="col-span-4">समितिको पद</div>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="evalChairName" type="text" oninput="syncCommitteeField('evalChair')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम">
+                <input id="evalChairPost" type="text" oninput="syncCommitteeField('evalChair')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="संयोजक" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="evalChair" type="hidden" value="">
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="evalMembersName" type="text" oninput="syncCommitteeField('evalMembers')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम (अल्पविरामले छुट्याउनुहोस्)">
+                <input id="evalMembersPost" type="text" oninput="syncCommitteeField('evalMembers')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="सदस्य" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="evalMembers" type="hidden" value="">
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="evalSecName" type="text" oninput="syncCommitteeField('evalSec')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम">
+                <input id="evalSecPost" type="text" oninput="syncCommitteeField('evalSec')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="सदस्य-सचिव" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="evalSec" type="hidden" value="">
               </div>
             </div>
+
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div class="text-xs font-bold text-navy">३. निरीक्षण तथा दाखिला समिति</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">संयोजक (नाम र पद)</label>
-                  <input id="inspChair" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम, पद" value="">
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">सदस्यहरू (नाम र पद)</label>
-                  <input id="inspMembers" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम र पद" value="">
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-500 mb-0.5">सदस्य-सचिव (नाम र पद)</label>
-                  <input id="inspSec" type="text" class="doc-input py-1.5 text-xs" placeholder="नाम, पद" value="">
-                </div>
+              <div class="grid grid-cols-12 gap-2 text-[10px] font-semibold text-slate-500 px-1">
+                <div class="col-span-4">नाम</div>
+                <div class="col-span-4">पद</div>
+                <div class="col-span-4">समितिको पद</div>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="inspChairName" type="text" oninput="syncCommitteeField('inspChair')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम">
+                <input id="inspChairPost" type="text" oninput="syncCommitteeField('inspChair')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="संयोजक" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="inspChair" type="hidden" value="">
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="inspMembersName" type="text" oninput="syncCommitteeField('inspMembers')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम (अल्पविरामले छुट्याउनुहोस्)">
+                <input id="inspMembersPost" type="text" oninput="syncCommitteeField('inspMembers')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="सदस्य" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="inspMembers" type="hidden" value="">
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="inspSecName" type="text" oninput="syncCommitteeField('inspSec')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="नाम">
+                <input id="inspSecPost" type="text" oninput="syncCommitteeField('inspSec')" class="col-span-4 doc-input py-1.5 text-xs" placeholder="पद">
+                <input type="text" readonly value="सदस्य-सचिव" class="col-span-4 doc-input py-1.5 text-xs bg-slate-100 text-slate-600">
+                <input id="inspSec" type="hidden" value="">
               </div>
             </div>
 
@@ -809,6 +838,21 @@
         </div>
       </div>
       <div id="rfq-preview" class="a4-paper"></div>
+    </section>
+
+    <!-- ================= TAB 2B: COST ESTIMATE REQUEST LETTER ================= -->
+    <section id="tab-estimate-req" class="tab-content hidden space-y-4">
+      <div class="no-print doc-card p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="text-xs font-semibold text-slate-700">फर्म छान्नुहोस् (बजार भाउ / लागत अनुमान):</label>
+          <select id="estimate-req-firm-select" onchange="renderEstimateReq()" class="doc-input w-auto py-1.5 text-xs"></select>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg transition">🖨 प्रिन्ट / PDF</button>
+          <button onclick="downloadAsWord('estimate-req-preview', 'लागत_अनुमान_माग_पत्र')" class="px-4 py-2 btn-primary text-xs font-semibold rounded-lg shadow-sm">📄 Word (.doc)</button>
+        </div>
+      </div>
+      <div id="estimate-req-preview" class="a4-paper"></div>
     </section>
 
     <!-- ================= TAB 6: COMPARATIVE STATEMENT ================= -->
@@ -1269,9 +1313,12 @@
         { name: 'फाइल कभर (प्रिन्टेड)', spec: '३०० GSM, कार्यालयको विवरण प्रिन्ट', qty: 200, unit: 'थान', rate: 60 }
       ],
       firms: [
-        { name: 'श्री सरस्वती स्टेशनरी सप्लायर्स', address: 'मलंगवा-९, सर्लाही', pan: '६०१२३४५६७', amount: 44500, domestic: true, chalaniNo: '' },
-        { name: 'श्री जानकी ट्रेडर्स एण्ड अर्डर सप्लायर्स', address: 'भवानीपुर-३, सर्लाही', pan: '६०९८७६५४३', amount: 47200, domestic: false, chalaniNo: '' },
-        { name: 'श्री मधेश इन्टरप्राइजेज', address: 'बरहथवा-७, सर्लाही', pan: '६०५५४४३३२', amount: 45900, domestic: false, chalaniNo: '' }
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' }
       ],
       timeline: JSON.parse(JSON.stringify(DEFAULT_TIMELINE)),
       chalaniNos: {},
@@ -1928,9 +1975,12 @@
       state = {
         items: [{ name: '', spec: '', qty: 1, unit: 'थान', rate: 0 }],
         firms: [
-          { name: '', address: '', pan: '', amount: 0, domestic: false, chalaniNo: '' },
-          { name: '', address: '', pan: '', amount: 0, domestic: false, chalaniNo: '' },
-          { name: '', address: '', pan: '', amount: 0, domestic: false, chalaniNo: '' }
+          { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' }
         ],
         timeline: DEFAULT_TIMELINE.map(t => ({ ...t, date: '' })),
         chalaniNos: {},
@@ -2579,22 +2629,37 @@
       showToast('मास्टर समिति विवरण लागू गरियो।', 'success');
     }
 
+    function syncCommitteeField(baseId) {
+      const nameEl = document.getElementById(baseId + 'Name');
+      const postEl = document.getElementById(baseId + 'Post');
+      const hiddenEl = document.getElementById(baseId);
+      if (!hiddenEl) return;
+      const n = (nameEl?.value || '').trim();
+      const p = (postEl?.value || '').trim();
+      hiddenEl.value = n && p ? `${n}, ${p}` : (n || p);
+      renderAll();
+    }
+
     function applyStaffToField() {
       const idx = document.getElementById('staffQuickSelect').value;
       const targetId = document.getElementById('staffTargetField').value;
       if (idx === '' || !masters.staff[Number(idx)]) return showToast('कृपया कर्मचारी छान्नुहोस्।', 'warn');
       const staff = masters.staff[Number(idx)];
-      const el = document.getElementById(targetId);
-      if (!el) return;
-      const entry = staff.role ? `${staff.name}, ${staff.role}` : staff.name;
-      if (targetId.endsWith('Members')) {
-        const cur = el.value.trim();
-        el.value = cur ? `${cur}, ${entry}` : entry;
-      } else {
-        el.value = entry;
+      const nameEl = document.getElementById(targetId + 'Name');
+      const postEl = document.getElementById(targetId + 'Post');
+      if (nameEl && postEl) {
+        if (targetId.endsWith('Members')) {
+          const curN = nameEl.value.trim();
+          const curP = postEl.value.trim();
+          nameEl.value = curN ? `${curN}, ${staff.name}` : staff.name;
+          if (staff.role) postEl.value = curP ? `${curP}, ${staff.role}` : staff.role;
+        } else {
+          nameEl.value = staff.name || '';
+          postEl.value = staff.role || '';
+        }
+        syncCommitteeField(targetId);
       }
-      renderAll();
-      showToast(`"${entry}" लागू गरियो।`, 'success');
+      showToast(`"${staff.name}" लागू गरियो।`, 'success');
     }
 
     function renderMasters() {
@@ -2822,6 +2887,15 @@
       select.innerHTML = `<option value="all">सबै फर्महरू (${toNepaliDigits(state.firms.length)} वटा)</option>` +
         state.firms.map((f, i) => `<option value="${i}">${escapeHtml(f.name || 'फर्म ' + (i + 1))}</option>`).join('');
       if (prevVal && (prevVal === 'all' || Number(prevVal) < state.firms.length)) select.value = prevVal;
+
+      const estSelect = document.getElementById('estimate-req-firm-select');
+      if (estSelect) {
+        const estFirms = state.firms.map((f, i) => ({ f, i })).filter(x => x.f.quoteType === 'estimate');
+        const prevEst = estSelect.value;
+        estSelect.innerHTML = `<option value="all">सबै फर्महरू (${toNepaliDigits(estFirms.length)} वटा)</option>` +
+          estFirms.map(x => `<option value="${x.i}">${escapeHtml(x.f.name || 'फर्म ' + (x.i + 1))}</option>`).join('');
+        if (prevEst && (prevEst === 'all' || estFirms.some(x => String(x.i) === prevEst))) estSelect.value = prevEst;
+      }
     }
 
     function addItemRow() { state.items.push({ name: '', spec: '', qty: 1, unit: 'थान', rate: 0 }); renderItemsEditor(); renderAll(); }
@@ -3282,6 +3356,82 @@
             <div class="mt-14 flex justify-end">
               <div class="text-center text-sm w-60">
                 <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEstimateReq() {
+      const container = document.getElementById('estimate-req-preview');
+      if (!container) return;
+      const d = getFormData();
+      const rule = getProcurementRuleLabel();
+      const estFirms = state.firms.filter(f => f.quoteType === 'estimate');
+      const sel = document.getElementById('estimate-req-firm-select')?.value || 'all';
+      const targets = sel === 'all' ? estFirms : [state.firms[Number(sel)]].filter(Boolean);
+
+      if (!targets.length) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">डेटा प्रविष्टि ट्याबमा कम्तीमा १ वटा "बजार भाउ / लागत अनुमान" फर्म राख्नुहोस्।</div>`;
+        return;
+      }
+
+      const itemsRows = state.items.map((item, i) => `
+        <tr>
+          <td class="border border-gray-400 p-1.5 text-center">${toNepaliDigits(i + 1)}</td>
+          <td class="border border-gray-400 p-1.5">${escapeHtml(item.name || '-')}</td>
+          <td class="border border-gray-400 p-1.5">${escapeHtml(item.spec || '-')}</td>
+          <td class="border border-gray-400 p-1.5 text-center">${escapeHtml(item.unit || 'थान')}</td>
+          <td class="border border-gray-400 p-1.5 text-center font-semibold">१</td>
+          <td class="border border-gray-400 p-1.5 text-right"></td>
+          <td class="border border-gray-400 p-1.5 text-right"></td>
+        </tr>
+      `).join('');
+
+      const itemsTableHTML = `
+        <table class="w-full text-xs border-collapse my-3">
+          <thead>
+            <tr class="bg-gray-100">
+              <th class="border border-gray-400 p-1.5 w-10 text-center">क्र.सं.</th>
+              <th class="border border-gray-400 p-1.5 text-left">सामान / कार्यको विवरण</th>
+              <th class="border border-gray-400 p-1.5 text-left">स्पेसिफिकेशन</th>
+              <th class="border border-gray-400 p-1.5 w-16 text-center">एकाइ</th>
+              <th class="border border-gray-400 p-1.5 w-16 text-center">परिमाण</th>
+              <th class="border border-gray-400 p-1.5 w-24 text-right">दर (रु.)</th>
+              <th class="border border-gray-400 p-1.5 w-28 text-right">जम्मा रकम (रु.)</th>
+            </tr>
+          </thead>
+          <tbody>${itemsRows}</tbody>
+        </table>
+      `;
+
+      container.innerHTML = targets.map((f, idx) => {
+        const fname = (f?.name || '').trim();
+        const displayFirm = fname ? (fname.startsWith('श्री') ? fname : 'श्री ' + fname) : '...................................';
+        return `
+          <div class="${idx > 0 ? 'page-break mt-10 pt-8 border-t-2 border-dashed border-gray-300' : ''}">
+            ${buildLetterhead(d)}
+            <div class="text-sm mb-4">
+              <p class="font-bold">${escapeHtml(displayFirm)},</p>
+              <p>${escapeHtml(f?.address || '...................................')}</p>
+              <p class="text-xs text-gray-600">प्यान/भ्याट नं.: ${escapeHtml(f?.pan || '.....................')}</p>
+            </div>
+            <div class="text-center font-bold text-base underline underline-offset-4 my-4">
+              विषय : बजार भाउ / लागत अनुमान पेश गर्ने बारे।
+            </div>
+            <p class="text-sm indent-8 text-justify mt-2">
+              प्रस्तुत विषयमा यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार <strong>${escapeHtml(d.procurementTitle)}</strong> कार्यको लागि ${escapeHtml(rule.rule)} बमोजिम लागत अनुमान तयार गर्नुपर्ने भएकाले तपसिल बमोजिमका मालसामान/निर्माण कार्य तथा स्पेसिफिकेशनको बजार भाउ / दररेट यो पत्र प्राप्त भएको मितिले <strong>${d.rfqDays && d.rfqDays !== "___" ? toNepaliDigits(d.rfqDays) : "______"} दिनभित्र</strong> यस कार्यालयमा पेश गरिदिनुहुन अनुरोध छ।
+            </p>
+            ${itemsTableHTML}
+            <div class="text-xs space-y-1 mt-3 text-gray-700">
+              <p class="font-bold">शर्तहरू:</p>
+              <p>१. दररेट साथ फर्म दर्ता, नविकरण, प्यान/भ्याट दर्ता र कर चुक्ता प्रमाणपत्र संलग्न हुनुपर्नेछ।</p>
+              <p>२. उल्लेखित मालसामान तोकिएको स्पेसिफिकेशन र गुणस्तर अनुरूप हुनुपर्नेछ।</p>
+            </div>
+            <div class="mt-14 flex justify-end">
+              <div class="text-center text-sm w-60">
+                <div class="border-t border-gray-700 pt-1 font-bold">प्रमुख प्रशासकीय अधिकृत</div>
               </div>
             </div>
           </div>
@@ -3952,6 +4102,7 @@
       renderMarket();
       renderTimeline();
       renderRFQ();
+      renderEstimateReq();
       renderComparative();
       renderMinute();
       renderPO();
