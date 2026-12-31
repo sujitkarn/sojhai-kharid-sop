@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="स्थानीय तहका लागि डाइनामिक सोझै खरिद अभिलेख, मास्टर लिस्ट, Excel आयात, GitHub Sync तथा कागजात व्यवस्थापन प्रणाली (SOP - २०८३)" />
   <title>सोझै खरिद व्यवस्थापन प्रणाली (SOP - २०८३) | डाइनामिक अभिलेख संस्करण</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23003893' stroke='%238b0000' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='26' fill='white' font-family='sans-serif' font-weight='bold'%3Eख%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./Emblem_of_Nepal.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for Excel (.xlsx/.xls/.csv) Import & Export -->
@@ -837,15 +837,23 @@
     </section>
 
     <!-- ================= TAB 7: COMMITTEE DECISION MINUTE ================= -->
-    <section id="tab-minute" class="tab-content hidden space-y-4">
-      <div class="no-print doc-card p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <p class="text-sm font-semibold text-navy">मूल्याङ्कन तथा खरिद समितिको निर्णय (माइन्यूट)</p>
+    <section id="tab-minute" class="tab-content hidden space-y-5">
+      <div class="no-print doc-card p-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="text-xs font-semibold text-slate-700">समितिको निर्णय छान्नुहोस्:</label>
+          <select id="minute-committee-select" onchange="renderMinute()" class="doc-input w-auto py-1.5 text-xs font-semibold">
+            <option value="all">सबै समितिका निर्णयहरू (१, २ र ३)</option>
+            <option value="evaluation">१. मूल्याङ्कन समितिको निर्णय (माइन्यूट)</option>
+            <option value="procurement">२. खरिद समितिको निर्णय (माइन्यूट)</option>
+            <option value="inspection">३. निरीक्षण तथा दाखिला समितिको निर्णय (माइन्यूट)</option>
+          </select>
+        </div>
         <div class="flex gap-2">
           <button onclick="window.print()" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg transition">🖨 प्रिन्ट / PDF</button>
           <button onclick="downloadAsWord('minute-preview', 'समिति_निर्णय_माइन्यूट')" class="px-4 py-2 btn-primary text-xs font-semibold rounded-lg shadow-sm">📄 Word (.doc)</button>
         </div>
       </div>
-      <div id="minute-preview" class="a4-paper"></div>
+      <div id="minute-preview" class="space-y-8"></div>
     </section>
 
     <!-- ================= TAB 8: PURCHASE / WORK ORDER ================= -->
@@ -862,13 +870,19 @@
 
     <!-- ================= TAB 9: AGREEMENT ================= -->
     <section id="tab-agreement" class="tab-content hidden space-y-4">
-      <div class="no-print doc-card p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <p class="text-sm font-semibold text-navy">खरिद सम्झौता-पत्र</p>
-        <div class="flex gap-2">
+      <div class="no-print doc-card p-3.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+        <div>
+          <p class="text-sm font-semibold text-navy">सम्झौता पत्र (Contract Agreement) — बुँदा छान्ने र सम्पादन गर्ने सुविधा सहित</p>
+          <p class="text-xs text-slate-500">तलका चेकबक्सबाट आवश्यक बुँदाहरू छान्नुहोस्/हटाउनुहोस्; सम्झौतामा स्वतः क्रमबद्ध भएर देखिनेछ।</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleAgreementBuilder()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-navy text-xs font-semibold rounded-lg transition">☑ बुँदा छान्नुहोस् / सम्पादन</button>
+          <button onclick="loadBatterySampleData()" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold rounded-lg transition">🔋 ब्याट्री/इन्भर्टर नमुना</button>
           <button onclick="window.print()" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg transition">🖨 प्रिन्ट / PDF</button>
           <button onclick="downloadAsWord('agreement-preview', 'खरिद_सम्झौता')" class="px-4 py-2 btn-primary text-xs font-semibold rounded-lg shadow-sm">📄 Word (.doc)</button>
         </div>
       </div>
+      <div id="agreement-builder-panel" class="no-print doc-card p-4 space-y-4"></div>
       <div id="agreement-preview" class="a4-paper"></div>
     </section>
 
@@ -1185,7 +1199,69 @@
       </svg>
     `;
 
-    const OFFICIAL_EMBLEM_URL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Emblem_of_Nepal.svg/512px-Emblem_of_Nepal.svg.png';
+    const OFFICIAL_EMBLEM_URL = './Emblem_of_Nepal.png';
+
+    function getDefaultAgreementConfig() {
+      return {
+        partyOrder: 'supplier_first',
+        dateText: '',
+        priceMode: 'estimate',
+        showNote: true,
+        noteText: 'टिप्पणी: माथि उल्लेखित सामग्रीहरू पूर्ण रूपमा नयाँ, गुणस्तरीय र कार्यक्षम हुनुपर्नेछ।',
+        closingText: 'यस सम्झौता पत्रका दुई प्रति तयार पारिएकोमा दुवै पक्षले पढी, बुझी हस्ताक्षर एवं छाप लगाई अनुमोदन गरेका छन्।',
+        clauses: [
+          {
+            id: 'c1',
+            enabled: true,
+            title: 'सम्झौताको उद्देश्यः',
+            body: 'दोस्रो पक्षको आवश्यकताअनुसार प्रथम पक्षबाट तपसिलमा उल्लेख गरिएका सामग्रीहरू खरिद गर्नु।'
+          },
+          {
+            id: 'c2',
+            enabled: true,
+            isItemsTable: true,
+            title: 'सामग्री विवरण (तपसिल)',
+            body: ''
+          },
+          {
+            id: 'c3',
+            enabled: true,
+            title: 'डेलिभरी समयसीमा',
+            body: 'प्रथम पक्षले सामग्री सम्झौता भएको मितिले १५ (पन्ध्र) कार्यदिनभित्र दोश्रो पक्षलाई सम्पूर्ण सामग्री आपूर्ति गर्नुपर्नेछ।'
+          },
+          {
+            id: 'c4',
+            enabled: true,
+            title: 'भुक्तानी व्यवस्था',
+            body: 'दोस्रो पक्षले सामग्री प्राप्त गरी सन्तोषजनक परीक्षण पश्चात् १० (दस) कार्यदिनभित्र प्रथम पक्षलाई सम्पूर्ण भुक्तानी गर्नेछ।'
+          },
+          {
+            id: 'c5',
+            enabled: true,
+            title: 'दायित्व र जमानत',
+            body: '• प्रथम पक्षले आपूर्ति गरिएका सामग्रीहरूमा कुनै खराबी वा दोष देखिएमा ५ वर्षको वारेन्टी ब्याट्रीमा मात्र दिनुपर्नेछ।\n• दोषयुक्त सामग्री भएको खण्डमा प्रथम पक्षले आफ्नो खर्चमा त्यसको मर्मत/परिवर्तन गर्नुपर्नेछ।'
+          },
+          {
+            id: 'c6',
+            enabled: true,
+            title: 'विवाद समाधान',
+            body: 'सम्झौतासम्बन्धी कुनै विवाद उत्पन्न भएमा, दुबै पक्षको आपसी सहमतिमा समाधान गरिनेछ। सहमति नभएमा नेपाली कानुन अनुसार सरोकारवाला निकायमा समाधान खोजिनेछ।'
+          },
+          {
+            id: 'c7',
+            enabled: true,
+            title: 'अन्य शर्तहरू',
+            body: '• आपूर्ति गरिने सामग्री स्थानीय कर तथा अन्य सरकारी नियमअनुसार हुनुपर्नेछ।\n• सम्झौता पक्षहरू बीच आपसी सहमतिमा आवश्यक संशोधन गर्न सकिनेछ।'
+          },
+          {
+            id: 'c8',
+            enabled: false,
+            title: 'सामाजिक सुरक्षा कोष र श्रम दायित्व (ऐनको दफा ५२ख.)',
+            body: 'आपूर्तिकर्ताले कार्य सम्पादनमा संलग्न श्रमिक तथा जनशक्तिलाई प्रचलित कानून बमोजिम सामाजिक सुरक्षा कोषमा आबद्ध गराउने दायित्व वहन गर्नेछ।'
+          }
+        ]
+      };
+    }
 
     // Application Runtime State
     let idb = null;
@@ -1197,6 +1273,7 @@
     let autoSaveTimer = null;
     let suppressAutoSave = false;
     let pendingExcelImport = [];
+    let agreementBuilderOpen = true;
 
     let state = {
       items: [
@@ -1205,11 +1282,14 @@
         { name: 'फाइल कभर (प्रिन्टेड)', spec: '३०० GSM, कार्यालयको विवरण प्रिन्ट', qty: 200, unit: 'थान', rate: 60 }
       ],
       firms: [
-        { name: 'श्री सरस्वती स्टेशनरी सप्लायर्स', address: 'मलंगवा-९, सर्लाही', pan: '६०१२३४५६७', amount: 44500, domestic: true },
-        { name: 'श्री जानकी ट्रेडर्स एण्ड अर्डर सप्लायर्स', address: 'भवानीपुर-३, सर्लाही', pan: '६०९८७६५४३', amount: 47200, domestic: false },
-        { name: 'श्री मधेश इन्टरप्राइजेज', address: 'बरहथवा-७, सर्लाही', pan: '६०५५४४३३२', amount: 45900, domestic: false }
+        { name: 'श्री सरस्वती स्टेशनरी सप्लायर्स', address: 'मलंगवा-९, सर्लाही', pan: '६०१२३४५६७', amount: 44500, domestic: true, chalaniNo: '' },
+        { name: 'श्री जानकी ट्रेडर्स एण्ड अर्डर सप्लायर्स', address: 'भवानीपुर-३, सर्लाही', pan: '६०९८७६५४३', amount: 47200, domestic: false, chalaniNo: '' },
+        { name: 'श्री मधेश इन्टरप्राइजेज', address: 'बरहथवा-७, सर्लाही', pan: '६०५५४४३३२', amount: 45900, domestic: false, chalaniNo: '' }
       ],
-      timeline: JSON.parse(JSON.stringify(DEFAULT_TIMELINE))
+      timeline: JSON.parse(JSON.stringify(DEFAULT_TIMELINE)),
+      chalaniNos: {},
+      committeeDates: { eval: '', proc: '', insp: '' },
+      agreementConfig: getDefaultAgreementConfig()
     };
 
     // ==================== UTILITIES ====================
@@ -1762,16 +1842,27 @@
         });
       }
       if (payload.state && Array.isArray(payload.state.items) && Array.isArray(payload.state.firms)) {
+        const defAg = getDefaultAgreementConfig();
+        const incAg = payload.state.agreementConfig || {};
         state = {
           items: payload.state.items.map(it => ({
             name: it.name || '', spec: it.spec || '', qty: Number(it.qty) || 0, unit: it.unit || 'थान', rate: Number(it.rate) || 0
           })),
           firms: payload.state.firms.map(f => ({
-            name: f.name || '', address: f.address || '', pan: f.pan || '', amount: Number(f.amount) || 0, domestic: Boolean(f.domestic)
+            name: f.name || '', address: f.address || '', pan: f.pan || '', amount: Number(f.amount) || 0, domestic: Boolean(f.domestic), chalaniNo: f.chalaniNo || ''
           })),
           timeline: Array.isArray(payload.state.timeline) && payload.state.timeline.length
             ? payload.state.timeline
-            : JSON.parse(JSON.stringify(DEFAULT_TIMELINE))
+            : JSON.parse(JSON.stringify(DEFAULT_TIMELINE)),
+          chalaniNos: payload.state.chalaniNos && typeof payload.state.chalaniNos === 'object' ? { ...payload.state.chalaniNos } : {},
+          committeeDates: payload.state.committeeDates && typeof payload.state.committeeDates === 'object'
+            ? { eval: payload.state.committeeDates.eval || '', proc: payload.state.committeeDates.proc || '', insp: payload.state.committeeDates.insp || '' }
+            : { eval: '', proc: '', insp: '' },
+          agreementConfig: {
+            ...defAg,
+            ...incAg,
+            clauses: Array.isArray(incAg.clauses) && incAg.clauses.length ? incAg.clauses.map(c => ({ ...c })) : defAg.clauses
+          }
         };
       }
       if (payload.customEmblemDataUrl && !customEmblemDataUrl) {
@@ -1850,11 +1941,14 @@
       state = {
         items: [{ name: '', spec: '', qty: 1, unit: 'थान', rate: 0 }],
         firms: [
-          { name: '', address: '', pan: '', amount: 0, domestic: false },
-          { name: '', address: '', pan: '', amount: 0, domestic: false },
-          { name: '', address: '', pan: '', amount: 0, domestic: false }
+          { name: '', address: '', pan: '', amount: 0, domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, domestic: false, chalaniNo: '' },
+          { name: '', address: '', pan: '', amount: 0, domestic: false, chalaniNo: '' }
         ],
-        timeline: DEFAULT_TIMELINE.map(t => ({ ...t, date: '' }))
+        timeline: DEFAULT_TIMELINE.map(t => ({ ...t, date: '' })),
+        chalaniNos: {},
+        committeeDates: { eval: '', proc: '', insp: '' },
+        agreementConfig: getDefaultAgreementConfig()
       };
       activeRecordId = genId('rec');
       suppressAutoSave = false;
@@ -2843,8 +2937,28 @@
     }
 
     // ==================== OFFICIAL DOCUMENT RENDERERS ====================
-    function buildLetterhead(d, specificDate) {
+    function getLetterChalani(d, key) {
+      if (key && state.chalaniNos && state.chalaniNos[key] !== undefined && state.chalaniNos[key] !== '') {
+        return state.chalaniNos[key];
+      }
+      return d.chalaniNo || '';
+    }
+
+    function updateChalaniNo(key, val) {
+      if (!state.chalaniNos || typeof state.chalaniNos !== 'object') state.chalaniNos = {};
+      state.chalaniNos[key] = val;
+      scheduleAutoSave();
+    }
+
+    function updateCommitteeDate(key, val) {
+      if (!state.committeeDates || typeof state.committeeDates !== 'object') state.committeeDates = { eval: '', proc: '', insp: '' };
+      state.committeeDates[key] = val;
+      scheduleAutoSave();
+    }
+
+    function buildLetterhead(d, specificDate, chalaniKey = 'default') {
       const displayDate = escapeHtml(specificDate || d.docDate);
+      const chalaniVal = escapeHtml(getLetterChalani(d, chalaniKey));
       return `
         <div class="mb-5 pb-2 border-b-2 border-[#c81e1e]/80">
           <div class="flex items-center justify-between gap-3">
@@ -2857,14 +2971,20 @@
               <div class="text-xs sm:text-sm font-semibold text-[#c81e1e] mt-0.5">${escapeHtml(d.officeAddress)}</div>
               <div class="text-xs font-semibold text-[#c81e1e]">${escapeHtml(d.officeProvince)}${d.officeEst ? ` | ${escapeHtml(d.officeEst)}` : ''}</div>
             </div>
-            <div class="w-16 sm:w-24 shrink-0 text-right text-[10px] text-slate-500">
-              ${d.showFyInLetterhead && d.fiscalYear ? `<div class="font-bold text-[#c81e1e]">आ.व.</div><div class="font-bold text-[#c81e1e]">${escapeHtml(d.fiscalYear)}</div>` : ''}
+            <div class="w-28 sm:w-32 shrink-0 text-right">
+              ${d.showFyInLetterhead && d.fiscalYear ? `<div class="text-xs font-bold text-[#c81e1e] whitespace-nowrap">आ.व. ${escapeHtml(d.fiscalYear)}</div>` : ''}
             </div>
           </div>
           <div class="mt-2.5 flex justify-between items-end text-xs sm:text-sm font-semibold text-[#c81e1e]">
             <div class="space-y-0.5">
               <div>प.सं.- ${escapeHtml(d.patraNo)}</div>
-              <div>च.नं.- ${escapeHtml(d.chalaniNo)}</div>
+              <div class="flex items-center gap-1">
+                <span>च.नं.-</span>
+                <input type="text" value="${chalaniVal}" oninput="updateChalaniNo('${escapeHtml(chalaniKey)}', this.value)"
+                  title="यस पत्रको छुट्टै चलानी नं. राख्नुहोस्"
+                  placeholder="च.नं."
+                  class="print-clean w-24 px-1 py-0 border border-dashed border-[#c81e1e]/40 rounded bg-red-50/30 text-[#c81e1e] font-semibold outline-none focus:border-[#c81e1e]" />
+              </div>
             </div>
             <div class="text-right">
               <div>मिति : ${displayDate}</div>
@@ -3226,34 +3346,106 @@
       const rule = getProcurementRuleLabel();
       const win = getWinningFirm();
       const totalAmt = win ? Number(win.selected.amount) * (d.includeVat ? 1.13 : 1) : 0;
+      const winName = win ? escapeHtml(win.selected.name) : '..........................';
+      const winPan = win ? escapeHtml(win.selected.pan) : '.........';
+      const mode = document.getElementById('minute-committee-select')?.value || 'all';
+      const cDates = state.committeeDates || { eval: '', proc: '', insp: '' };
+      const evalDate = cDates.eval || d.dateComparative || d.dateMinute;
+      const procDate = cDates.proc || d.dateMinute;
+      const inspDate = cDates.insp || d.dateInspection;
 
-      document.getElementById('minute-preview').innerHTML = `
-        ${buildLetterhead(d, d.dateMinute)}
-        <div class="text-center font-bold text-base underline underline-offset-4 my-4">
-          मूल्याङ्कन तथा खरिद समितिको निर्णय (माइन्यूट)
-        </div>
-        <p class="text-sm text-justify leading-relaxed">
-          आज मिति <strong>${escapeHtml(d.dateMinute)}</strong> गतेका दिन <strong>${escapeHtml(d.procChair)}</strong> ज्यूको अध्यक्षतामा तपसिलका पदाधिकारीहरूको उपस्थितिमा बैठक बसी देहाय बमोजिम निर्णय गरियो।
-        </p>
-        <div class="my-3 text-sm bg-gray-50 p-3 rounded border border-gray-200">
-          <p class="font-bold underline mb-1">उपस्थिति (खरिद तथा मूल्याङ्कन समिति) :</p>
-          <p><strong>खरिद समिति संयोजक :</strong> ${escapeHtml(d.procChair)}</p>
-          <p><strong>सदस्यहरू :</strong> ${escapeHtml(d.procMembers)}</p>
-          <p><strong>सदस्य-सचिव :</strong> ${escapeHtml(d.procSec)}</p>
-          <p class="mt-1"><strong>मूल्याङ्कन समिति :</strong> ${escapeHtml(d.evalChair)}, ${escapeHtml(d.evalMembers)}, ${escapeHtml(d.evalSec)}</p>
-        </div>
-        <div class="my-4 text-sm">
-          <p class="font-bold underline mb-2">निर्णय नं. १ : ${escapeHtml(d.procurementTitle)} स्वीकृति सम्बन्धमा।</p>
-          <p class="text-justify indent-8 leading-relaxed">
-            यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार ${escapeHtml(rule.rule)} बमोजिम माग गरिएका दरभाउपत्रहरूको तुलनात्मक मूल्याङ्कन गर्दा <strong>${win ? escapeHtml(win.selected.name) : '..........................'}</strong> ले पेश गरेको कुल रकम <strong>रु. ${formatCurrency(totalAmt)}</strong> (${d.includeVat ? 'मू.अ.कर सहित' : 'मू.अ.कर बाहेक'}) ${win && win.domesticPreferenceApplied ? 'नियम १७ बमोजिम स्वदेशी उत्पादनलाई प्राथमिकता दिई' : 'न्यूनतम र प्रभावग्राही'} देखिएकाले सोही फर्मबाट सोझै खरिद गर्ने निर्णय गरी कार्यालय प्रमुख समक्ष स्वीकृतिको लागि पेश गरियो।
+      const evalHTML = `
+        <div class="a4-paper">
+          ${buildLetterhead(d, evalDate, 'minute_eval')}
+          <div class="text-center font-bold text-base underline underline-offset-4 my-4">
+            १. मूल्याङ्कन समितिको बैठकको निर्णय (माइन्यूट)
+          </div>
+          <p class="text-sm text-justify leading-relaxed">
+            आज मिति <strong>${escapeHtml(evalDate)}</strong> गतेका दिन मूल्याङ्कन समिति संयोजक <strong>${escapeHtml(d.evalChair)}</strong> ज्यूको अध्यक्षतामा तपसिलका पदाधिकारीहरूको उपस्थितिमा बैठक बसी देहाय बमोजिम निर्णय गरियो।
           </p>
-        </div>
-        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
-          <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procSec)}</div><div>सदस्य-सचिव</div></div>
-          <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.evalSec)}</div><div>मूल्याङ्कन प्रतिनिधि</div></div>
-          <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procChair)}</div><div>संयोजक / स्वीकृत गर्ने</div></div>
+          <div class="my-3 text-sm bg-gray-50 p-3 rounded border border-gray-200">
+            <p class="font-bold underline mb-1">उपस्थिति (मूल्याङ्कन समिति) :</p>
+            <p><strong>संयोजक :</strong> ${escapeHtml(d.evalChair)}</p>
+            <p><strong>सदस्यहरू :</strong> ${escapeHtml(d.evalMembers)}</p>
+            <p><strong>सदस्य-सचिव :</strong> ${escapeHtml(d.evalSec)}</p>
+          </div>
+          <div class="my-4 text-sm space-y-2">
+            <p class="font-bold underline">निर्णय नं. १ : ${escapeHtml(d.procurementTitle)} का दरभाउपत्र मूल्याङ्कन तथा सिफारिस सम्बन्धमा।</p>
+            <p class="text-justify indent-8 leading-relaxed">
+              यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार ${escapeHtml(rule.rule)} बमोजिम सूचीदर्ता फर्महरूसित माग गरिएका दरभाउपत्रहरूको प्राविधिक तथा आर्थिक मूल्याङ्कन र तुलनात्मक तालिका जाँच गर्दा <strong>${winName}</strong> (प्यान/भ्याट नं.: ${winPan}) ले पेश गरेको कुल रकम <strong>रु. ${formatCurrency(totalAmt)}</strong> (${d.includeVat ? 'मू.अ.कर सहित' : 'मू.अ.कर बाहेक'}) ${win && win.domesticPreferenceApplied ? 'नियम १७ बमोजिम स्वदेशी उत्पादनलाई प्राथमिकता दिई' : 'न्यूनतम र सारभूत प्रभावग्राही'} देखिन आएकोले सोही फर्मबाट खरिद गर्न खरिद समिति समक्ष सिफारिस गर्ने निर्णय गरियो।
+            </p>
+          </div>
+          <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.evalSec)}</div><div>मूल्याङ्कन सदस्य-सचिव</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml((d.evalMembers.split(',')[0] || '').trim())}</div><div>मूल्याङ्कन सदस्य</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.evalChair)}</div><div>मूल्याङ्कन संयोजक</div></div>
+          </div>
         </div>
       `;
+
+      const procHTML = `
+        <div class="a4-paper ${mode === 'all' ? 'page-break' : ''}">
+          ${buildLetterhead(d, procDate, 'minute_proc')}
+          <div class="text-center font-bold text-base underline underline-offset-4 my-4">
+            २. खरिद समितिको बैठकको निर्णय (माइन्यूट)
+          </div>
+          <p class="text-sm text-justify leading-relaxed">
+            आज मिति <strong>${escapeHtml(procDate)}</strong> गतेका दिन खरिद समिति संयोजक <strong>${escapeHtml(d.procChair)}</strong> ज्यूको अध्यक्षतामा तपसिलका पदाधिकारीहरूको उपस्थितिमा बैठक बसी देहाय बमोजिम निर्णय गरियो।
+          </p>
+          <div class="my-3 text-sm bg-gray-50 p-3 rounded border border-gray-200">
+            <p class="font-bold underline mb-1">उपस्थिति (खरिद समिति) :</p>
+            <p><strong>संयोजक :</strong> ${escapeHtml(d.procChair)}</p>
+            <p><strong>सदस्यहरू :</strong> ${escapeHtml(d.procMembers)}</p>
+            <p><strong>सदस्य-सचिव :</strong> ${escapeHtml(d.procSec)}</p>
+          </div>
+          <div class="my-4 text-sm space-y-2">
+            <p class="font-bold underline">निर्णय नं. १ : ${escapeHtml(d.procurementTitle)} स्वीकृति तथा खरिद आदेश सम्बन्धमा।</p>
+            <p class="text-justify indent-8 leading-relaxed">
+              मूल्याङ्कन समितिको मिति <strong>${escapeHtml(evalDate)}</strong> को सिफारिस तथा यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार ${escapeHtml(rule.rule)} बमोजिम <strong>${winName}</strong> (प्यान/भ्याट नं.: ${winPan}) ले पेश गरेको कुल रकम <strong>रु. ${formatCurrency(totalAmt)}</strong> (${d.includeVat ? 'मू.अ.कर सहित' : 'मू.अ.कर बाहेक'}) स्वीकृत गरी तोकिएको म्याद र स्पेसिफिकेशन अनुरूप खरिद सम्झौता तथा खरिद आदेश / कार्यादेश जारी गर्ने निर्णय गरियो।
+            </p>
+          </div>
+          <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procSec)}</div><div>खरिद सदस्य-सचिव</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml((d.procMembers.split(',')[0] || '').trim())}</div><div>खरिद सदस्य</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procChair)}</div><div>खरिद संयोजक / स्वीकृत गर्ने</div></div>
+          </div>
+        </div>
+      `;
+
+      const inspHTML = `
+        <div class="a4-paper ${mode === 'all' ? 'page-break' : ''}">
+          ${buildLetterhead(d, inspDate, 'minute_insp')}
+          <div class="text-center font-bold text-base underline underline-offset-4 my-4">
+            ३. निरीक्षण तथा दाखिला समितिको बैठकको निर्णय (माइन्यूट)
+          </div>
+          <p class="text-sm text-justify leading-relaxed">
+            आज मिति <strong>${escapeHtml(inspDate)}</strong> गतेका दिन निरीक्षण तथा दाखिला समिति संयोजक <strong>${escapeHtml(d.inspChair)}</strong> ज्यूको अध्यक्षतामा तपसिलका पदाधिकारीहरूको उपस्थितिमा बैठक बसी देहाय बमोजिम निर्णय गरियो।
+          </p>
+          <div class="my-3 text-sm bg-gray-50 p-3 rounded border border-gray-200">
+            <p class="font-bold underline mb-1">उपस्थिति (निरीक्षण तथा दाखिला समिति) :</p>
+            <p><strong>संयोजक :</strong> ${escapeHtml(d.inspChair)}</p>
+            <p><strong>सदस्यहरू :</strong> ${escapeHtml(d.inspMembers)}</p>
+            <p><strong>सदस्य-सचिव :</strong> ${escapeHtml(d.inspSec)}</p>
+          </div>
+          <div class="my-4 text-sm space-y-2">
+            <p class="font-bold underline">निर्णय नं. १ : ${escapeHtml(d.procurementTitle)} को निरीक्षण, गुणस्तर परीक्षण तथा जिन्सी दाखिला सम्बन्धमा।</p>
+            <p class="text-justify indent-8 leading-relaxed">
+              यस <strong>${escapeHtml(d.officeName)}</strong> को मिति <strong>${escapeHtml(d.datePO)}</strong> को खरिद आदेश र मिति <strong>${escapeHtml(d.dateAgreement)}</strong> को सम्झौता अनुसार <strong>${winName}</strong> बाट आपूर्ति गरिएका मालसामान / कार्यको भौतिक निरीक्षण र स्पेसिफिकेशन जाँच गर्दा सबै सामग्रीहरू पूर्ण रूपमा नयाँ, गुणस्तरीय, दुरुस्त र कार्यक्षम पाइएकाले जिन्सी खातामा दाखिला गरी नियमानुसार भुक्तानीको प्रक्रिया अगाडि बढाउन सिफारिस गर्ने निर्णय गरियो।
+            </p>
+          </div>
+          <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.inspSec)}</div><div>निरीक्षण सदस्य-सचिव</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml((d.inspMembers.split(',')[0] || '').trim())}</div><div>निरीक्षण सदस्य</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.inspChair)}</div><div>निरीक्षण समिति संयोजक</div></div>
+          </div>
+        </div>
+      `;
+
+      const el = document.getElementById('minute-preview');
+      if (mode === 'evaluation') el.innerHTML = evalHTML;
+      else if (mode === 'procurement') el.innerHTML = procHTML;
+      else if (mode === 'inspection') el.innerHTML = inspHTML;
+      else el.innerHTML = evalHTML + procHTML + inspHTML;
     }
 
     function renderPO() {
@@ -3267,7 +3459,7 @@
       const displayWin = wname ? (wname.startsWith('श्री') ? wname : 'श्री ' + wname) : '...................................';
 
       document.getElementById('po-preview').innerHTML = `
-        ${buildLetterhead(d, d.datePO)}
+        ${buildLetterhead(d, d.datePO, 'po')}
         <div class="text-sm mb-4">
           <p class="font-bold">${escapeHtml(displayWin)},</p>
           <p>${escapeHtml(win?.selected?.address || '...................................')}</p>
@@ -3297,38 +3489,254 @@
       `;
     }
 
-    function renderAgreement() {
+    function ensureAgreementConfig() {
+      if (!state.agreementConfig || !Array.isArray(state.agreementConfig.clauses)) {
+        state.agreementConfig = getDefaultAgreementConfig();
+      }
+      return state.agreementConfig;
+    }
+
+    function toggleAgreementBuilder() {
+      agreementBuilderOpen = !agreementBuilderOpen;
+      const panel = document.getElementById('agreement-builder-panel');
+      if (panel) panel.classList.toggle('hidden', !agreementBuilderOpen);
+    }
+
+    function updateAgreementMeta(key, val) {
+      const cfg = ensureAgreementConfig();
+      cfg[key] = val;
+      renderAgreement();
+      scheduleAutoSave();
+    }
+
+    function toggleAgreementClause(idx, checked) {
+      const cfg = ensureAgreementConfig();
+      if (cfg.clauses[idx]) cfg.clauses[idx].enabled = checked;
+      renderAgreement();
+      scheduleAutoSave();
+    }
+
+    function updateAgreementClause(idx, key, val) {
+      const cfg = ensureAgreementConfig();
+      if (cfg.clauses[idx]) cfg.clauses[idx][key] = val;
+      renderAgreement(false);
+      scheduleAutoSave();
+    }
+
+    function addCustomAgreementClause() {
+      const cfg = ensureAgreementConfig();
+      cfg.clauses.push({
+        id: 'c_' + Date.now(),
+        enabled: true,
+        title: 'नयाँ शर्त / बुँदा',
+        body: 'यहाँ बुँदाको विवरण लेख्नुहोस्...'
+      });
+      renderAgreement();
+      scheduleAutoSave();
+    }
+
+    function removeAgreementClause(idx) {
+      const cfg = ensureAgreementConfig();
+      if (cfg.clauses[idx]?.isItemsTable) return showToast('सामग्री विवरण तालिकालाई अनचेक मात्र गर्न सकिन्छ।', 'warn');
+      cfg.clauses.splice(idx, 1);
+      renderAgreement();
+      scheduleAutoSave();
+    }
+
+    function resetAgreementConfig() {
+      state.agreementConfig = getDefaultAgreementConfig();
+      renderAgreement();
+      scheduleAutoSave();
+      showToast('सम्झौताका बुँदाहरू पूर्वनिर्धारित रूपमा रिसेट गरियो।', 'info');
+    }
+
+    function renderAgreementBuilder() {
+      const panel = document.getElementById('agreement-builder-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden', !agreementBuilderOpen);
+      const cfg = ensureAgreementConfig();
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div class="text-xs font-bold text-navy">सम्झौता पत्रका बुँदाहरू छान्नुहोस् र सम्पादन गर्नुहोस्</div>
+          <div class="flex gap-2">
+            <button type="button" onclick="addCustomAgreementClause()" class="px-2.5 py-1 btn-primary text-[11px] font-semibold rounded">＋ नयाँ बुँदा थप्नुहोस्</button>
+            <button type="button" onclick="resetAgreementConfig()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-[11px] font-semibold rounded">↺ पूर्वनिर्धारित</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">पक्षको क्रम (प्रथम / दोस्रो)</label>
+            <select onchange="updateAgreementMeta('partyOrder', this.value)" class="doc-input py-1 text-xs">
+              <option value="supplier_first" ${cfg.partyOrder === 'supplier_first' ? 'selected' : ''}>आपूर्तिकर्ता = प्रथम पक्ष, कार्यालय = दोस्रो पक्ष</option>
+              <option value="office_first" ${cfg.partyOrder === 'office_first' ? 'selected' : ''}>कार्यालय = प्रथम पक्ष, आपूर्तिकर्ता = दोस्रो पक्ष</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">सम्झौता मिति (ऐच्छिक शब्दमा)</label>
+            <input type="text" value="${escapeHtml(cfg.dateText || '')}" oninput="updateAgreementMeta('dateText', this.value)" placeholder="उदा: २०८२ साल अषाढ महिना ६ गते" class="doc-input py-1 text-xs">
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" ${cfg.showNote ? 'checked' : ''} onchange="updateAgreementMeta('showNote', this.checked)" class="w-4 h-4 accent-navy">
+              <span>तालिका मुनि टिप्पणी देखाउने</span>
+            </label>
+          </div>
+        </div>
+        <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          ${cfg.clauses.map((c, idx) => `
+            <div class="p-2.5 rounded-lg border ${c.enabled ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200 bg-slate-50 opacity-75'} space-y-1.5">
+              <div class="flex items-center gap-2">
+                <input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="toggleAgreementClause(${idx}, this.checked)" class="w-4 h-4 accent-navy cursor-pointer shrink-0">
+                <input type="text" value="${escapeHtml(c.title)}" oninput="updateAgreementClause(${idx}, 'title', this.value)" class="doc-input py-1 text-xs font-bold flex-1" placeholder="शीर्षक">
+                ${c.isItemsTable ? '<span class="text-[10px] px-2 py-0.5 rounded bg-navy text-white shrink-0">स्वतः तालिका</span>' : `<button type="button" onclick="removeAgreementClause(${idx})" class="text-red-600 hover:bg-red-50 px-2 py-1 rounded text-xs font-bold">✕</button>`}
+              </div>
+              ${c.isItemsTable ? '' : `<textarea rows="2" oninput="updateAgreementClause(${idx}, 'body', this.value)" class="doc-input py-1 text-xs leading-relaxed">${escapeHtml(c.body || '')}</textarea>`}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAgreement(rebuildPanel = true) {
       const d = getFormData();
       const win = getWinningFirm();
-      const total = win ? Number(win.selected.amount) * (d.includeVat ? 1.13 : 1) : 0;
-      const lines = (d.contractTerms || DEFAULT_CONTRACT_TERMS).split('\n').map(l => l.trim()).filter(Boolean);
+      const cfg = ensureAgreementConfig();
+      if (rebuildPanel) renderAgreementBuilder();
+
+      const supName = win ? win.selected.name : '....................';
+      const supAddr = win ? win.selected.address : '....................';
+      const offLabel = `${d.officeName}${d.officeAddress ? ', ' + d.officeAddress : ''}`;
+      const supLabel = `${supName}${supAddr ? ', ' + supAddr : ''}`;
+      const firstParty = cfg.partyOrder === 'office_first' ? offLabel : supLabel;
+      const secondParty = cfg.partyOrder === 'office_first' ? supLabel : offLabel;
+      const firstSignName = cfg.partyOrder === 'office_first' ? d.procChair : supName;
+      const firstSignSub = cfg.partyOrder === 'office_first' ? d.officeName : supAddr;
+      const secondSignName = cfg.partyOrder === 'office_first' ? supName : d.procChair;
+      const secondSignSub = cfg.partyOrder === 'office_first' ? supAddr : d.officeName;
+      const agDate = (cfg.dateText || '').trim() || d.dateAgreement;
+
+      const itemsBase = state.items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.rate) || 0), 0);
+      const vatAmt = d.includeVat ? itemsBase * 0.13 : 0;
+      const grandTotal = itemsBase + vatAmt;
+
+      const itemsTableHTML = `
+        <table class="w-full text-[11px] border-collapse my-2">
+          <thead>
+            <tr class="bg-gray-100">
+              <th class="border border-gray-500 p-1.5 text-center w-9">S.N</th>
+              <th class="border border-gray-500 p-1.5 text-left w-28">Product's Name</th>
+              <th class="border border-gray-500 p-1.5 text-left">Specification (Description)</th>
+              <th class="border border-gray-500 p-1.5 text-center w-14">Qty</th>
+              <th class="border border-gray-500 p-1.5 text-center w-12">Unit</th>
+              <th class="border border-gray-500 p-1.5 text-right w-20">Unit Price</th>
+              <th class="border border-gray-500 p-1.5 text-right w-24">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.items.map((it, i) => {
+              const t = (Number(it.qty) || 0) * (Number(it.rate) || 0);
+              return `
+                <tr>
+                  <td class="border border-gray-500 p-1.5 text-center">${i + 1}</td>
+                  <td class="border border-gray-500 p-1.5 font-medium">${escapeHtml(it.name || '-')}</td>
+                  <td class="border border-gray-500 p-1.5 text-[10px] leading-snug text-gray-800">${escapeHtml(it.spec || '-')}</td>
+                  <td class="border border-gray-500 p-1.5 text-center">${it.qty}</td>
+                  <td class="border border-gray-500 p-1.5 text-center">${escapeHtml(it.unit || '-')}</td>
+                  <td class="border border-gray-500 p-1.5 text-right">${formatCurrency(it.rate || 0)}</td>
+                  <td class="border border-gray-500 p-1.5 text-right font-semibold">${formatCurrency(t)}</td>
+                </tr>
+              `;
+            }).join('')}
+            <tr class="font-semibold bg-gray-50">
+              <td colspan="6" class="border border-gray-500 p-1.5 text-right">Total</td>
+              <td class="border border-gray-500 p-1.5 text-right">${formatCurrency(itemsBase)}</td>
+            </tr>
+            ${d.includeVat ? `
+            <tr class="font-semibold">
+              <td colspan="6" class="border border-gray-500 p-1.5 text-right">VAT 13%</td>
+              <td class="border border-gray-500 p-1.5 text-right">${formatCurrency(vatAmt)}</td>
+            </tr>` : ''}
+            <tr class="font-bold bg-gray-100 text-navy">
+              <td colspan="6" class="border border-gray-500 p-1.5 text-right">GRAND TOTAL</td>
+              <td class="border border-gray-500 p-1.5 text-right text-crimson">${formatCurrency(grandTotal)}</td>
+            </tr>
+          </tbody>
+        </table>
+        ${cfg.showNote && cfg.noteText ? `<p class="text-xs italic mt-1 text-gray-800"><strong>${escapeHtml(cfg.noteText)}</strong></p>` : ''}
+      `;
+
+      let clauseNum = 0;
+      const clausesHTML = cfg.clauses.filter(c => c.enabled).map(c => {
+        clauseNum++;
+        const numNe = toNepaliDigits(clauseNum);
+        if (c.isItemsTable) {
+          return `<div class="my-3"><p class="font-bold text-sm mb-1">${numNe}. ${escapeHtml(c.title)}</p>${itemsTableHTML}</div>`;
+        }
+        const lines = String(c.body || '').split('\n').map(l => l.trim()).filter(Boolean);
+        return `
+          <div class="my-3 text-sm">
+            <p class="font-bold mb-0.5">${numNe}. ${escapeHtml(c.title)}</p>
+            ${lines.map(l => `<p class="text-justify leading-relaxed pl-3">${escapeHtml(l)}</p>`).join('')}
+          </div>
+        `;
+      }).join('');
 
       document.getElementById('agreement-preview').innerHTML = `
-        ${buildLetterhead(d, d.dateAgreement)}
-        <div class="text-center font-bold text-base underline underline-offset-4 my-4">
-          खरिद सम्झौता-पत्र (सार्वजनिक खरिद ऐन, २०६३ को दफा ४१ / ५२ अनुसार)
+        ${buildLetterhead(d, d.dateAgreement, 'agreement')}
+        <div class="text-center my-4">
+          <div class="font-bold text-lg underline underline-offset-4">सम्झौता पत्र</div>
+          <div class="text-xs font-semibold text-gray-600">(Contract Agreement)</div>
         </div>
-        <p class="text-sm text-justify leading-relaxed">
-          <strong>${escapeHtml(d.officeName)}, ${escapeHtml(d.officeAddress)}</strong> (प्रथम पक्ष) र <strong>${win ? escapeHtml(win.selected.name) : '....................'}</strong>, प्यान/भ्याट नं. <strong>${win ? escapeHtml(win.selected.pan) : '............'}</strong> (दोस्रो पक्ष) बीच यस कार्यालयको ${getProgramClause(d)} अन्तर्गतको <strong>${escapeHtml(d.procurementTitle)}</strong> (कुल रकम रु. <strong>${formatCurrency(total)}</strong>) कार्य सम्पादन गर्न आज मिति <strong>${escapeHtml(d.dateAgreement)}</strong> गते देहायका सर्तहरूमा सम्झौता गरियो।
+        <p class="text-sm text-justify leading-relaxed mb-4">
+          यो सम्झौता पत्र आज मिति <strong>${escapeHtml(agDate)}</strong> <strong>${escapeHtml(firstParty)}</strong> (जसलाई यसपछि “प्रथम पक्ष” भनिनेछ) र <strong>${escapeHtml(secondParty)}</strong> (जसलाई यसपछि “दोस्रो पक्ष” भनिनेछ) बीच तपसिलमा उल्लेखित सामग्री खरिद गर्ने सम्बन्धमा निम्न शर्तहरूमा आधारित रही सम्पन्न गरिएको छः
         </p>
-        <ol class="text-sm space-y-2 my-5 text-justify list-decimal list-inside">
-          ${lines.map(line => `<li class="leading-relaxed">${escapeHtml(line)}</li>`).join('')}
-        </ol>
-        <div class="mt-16 grid grid-cols-2 gap-12 text-sm">
+        ${clausesHTML}
+        <hr class="my-5 border-gray-400">
+        <p class="text-sm text-justify leading-relaxed">${escapeHtml(cfg.closingText || '')}</p>
+        <div class="mt-14 grid grid-cols-2 gap-12 text-sm">
           <div class="border-t border-gray-700 pt-2">
             <p class="font-bold text-navy">प्रथम पक्षको तर्फबाट :</p>
-            <p>${escapeHtml(d.procChair)}</p>
-            <p>${escapeHtml(d.officeName)}</p>
-            <p>मिति : ${escapeHtml(d.dateAgreement)}</p>
+            <p>${escapeHtml(firstSignName)}</p>
+            <p class="text-xs text-gray-600">${escapeHtml(firstSignSub)}</p>
+            <p class="text-xs">मिति : ${escapeHtml(agDate)}</p>
           </div>
           <div class="border-t border-gray-700 pt-2">
             <p class="font-bold text-navy">दोस्रो पक्षको तर्फबाट :</p>
-            <p>${win ? escapeHtml(win.selected.name) : '.........................'}</p>
-            <p>${win ? escapeHtml(win.selected.address) : '.........................'}</p>
-            <p>मिति : ${escapeHtml(d.dateAgreement)}</p>
+            <p>${escapeHtml(secondSignName)}</p>
+            <p class="text-xs text-gray-600">${escapeHtml(secondSignSub)}</p>
+            <p class="text-xs">मिति : ${escapeHtml(agDate)}</p>
           </div>
         </div>
       `;
+    }
+
+    function loadBatterySampleData() {
+      if (!confirm('ब्याट्री तथा इन्भर्टरको नमुना विवरण र सम्झौता बुँदाहरू लोड गर्ने हो?')) return;
+      document.getElementById('procurementTitle').value = 'ब्याट्री, इन्भर्टर, स्टेबिलाइजर तथा जडान सामग्री खरिद';
+      document.getElementById('deliveryDays').value = '१५';
+      document.getElementById('includeVat').checked = true;
+      state.items = [
+        { name: 'Barrety160Ah', spec: "Tubular Conventional Battery USP's Advanced High Surface Carbon for enhanced Performance, Lowest capacity decay over storage (Self Discharge), High purity spine and grid alloy for ultra low maintenance, Optimized negative paste receipt for fast charge acceptance, Leak proof vent plug design, Best suitable for PSOC condition, 3 Years warranty", qty: 10, unit: 'pc', rate: 29175 },
+        { name: 'Barrety200Ah', spec: "Tubular Conventional Battery USP's Advanced High Surface Carbon for enhanced Performance, Lowest capacity decay over storage (Self Discharge), High purity spine and grid alloy for ultra low maintenance, Optimized negative paste receipt for fast charge acceptance, Leak proof vent plug design, Best suitable for PSOC condition, 3 Years warranty", qty: 7, unit: 'pc', rate: 36955 },
+        { name: 'Invertar 1250', spec: 'Pure Sine Wave HOME UPS, User Friendly LCD Display (battery status, load%, charging status, Overload, Short Circuit, Mains Low and High Voltage Protection)', qty: 6, unit: 'pc', rate: 20021 },
+        { name: 'Invertar 2300', spec: '2300 Sine Wave Inverter 2300+/24V Pure Sine Wave Inverter, LCD Display (battery status, load%, charging status, Overload, Short Circuit, Mains Low and High Voltage Protection)', qty: 1, unit: 'pc', rate: 31850 },
+        { name: 'Stabilizer 10kva', spec: 'High voltage Cut off at 270V (Max 300V), 8000W, 10 KVA, Input 90V-300V, Output 200V-240V ±5%, Multifunctional Digital Display, Zero Cross Switching, Toroidal Transformer, Copper Heavy Duty Single Phase', qty: 1, unit: 'pc', rate: 46290 },
+        { name: 'invertar 5kva', spec: 'DELTA POWER 96V 5KVA HIGH CAPACITY FULLY AUTOMATIC PCU, supports heavy load of 1.5HP submersible pump, Pure Sine Wave, LCD Display', qty: 1, unit: 'pc', rate: 96278 },
+        { name: 'wire 2.5mm', spec: 'Pure Copper 2.5mm 5mtr Electric Wiring Copper Wire Cable Multistrand Flexible Taar', qty: 3, unit: 'pc', rate: 1945 },
+        { name: 'installation', spec: 'जडान तथा सेटअप कार्य', qty: 8, unit: 'pc', rate: 973 }
+      ];
+      state.firms = [
+        { name: 'श्री पी.आर. मल्टिपल ट्रेडर्स एण्ड सप्लायर्स प्रा.लि.', address: 'मलंगवा-१०, सर्लाही', pan: '', amount: 858598, domestic: false, chalaniNo: '' },
+        { name: 'श्री जानकी ट्रेडर्स एण्ड अर्डर सप्लायर्स', address: 'भवानीपुर-३, सर्लाही', pan: '६०९८७६५४३', amount: 879000, domestic: false, chalaniNo: '' },
+        { name: 'श्री मधेश इन्टरप्राइजेज', address: 'बरहथवा-७, सर्लाही', pan: '६०५५४४३३२', amount: 885000, domestic: false, chalaniNo: '' }
+      ];
+      state.agreementConfig = getDefaultAgreementConfig();
+      state.agreementConfig.dateText = '२०८२ साल अषाढ महिना ६ गते';
+      renderItemsEditor();
+      renderFirmsEditor();
+      renderAll();
+      saveToStorage(true);
+      showToast('ब्याट्री/इन्भर्टर नमुना डेटा लोड गरियो।', 'success');
     }
 
     function renderInspection() {
