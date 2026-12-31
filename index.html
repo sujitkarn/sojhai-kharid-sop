@@ -239,11 +239,11 @@
         <button data-tab="entry" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-crimson text-white shadow-sm">
           १. डेटा प्रविष्टि
         </button>
-        <button data-tab="estimate" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100">
-          २. लागत अनुमान
-        </button>
         <button data-tab="market" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100">
-          ३. बजार दर / उ.वा. संघ
+          २. बजार दर / उ.वा. संघ
+        </button>
+        <button data-tab="estimate" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100">
+          ३. लागत अनुमान
         </button>
         <button data-tab="rfq" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100">
           ४. दरभाउ माग पत्र
@@ -365,7 +365,7 @@
     <!-- ================= TAB 1: DATA ENTRY ================= -->
     <section id="tab-entry" class="tab-content no-print space-y-5">
       <!-- Legal Info Banner -->
-      <div class="bg-blue-50 border border-blue-200 p-3.5 rounded-xl text-xs sm:text-sm text-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="hidden bg-blue-50 border border-blue-200 p-3.5 rounded-xl text-xs sm:text-sm text-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
           <span class="font-bold text-navy">कानुनी आधार:</span>
           सार्वजनिक खरिद ऐन, २०६३ को <strong>दफा ४१</strong> (संशोधित २०८३) तथा नियमावली, २०६४ को <strong>नियम ८५</strong> (सोह्रौँ संशोधन, २०८३)।
@@ -590,7 +590,7 @@
             </div>
 
             <!-- Custom Emblem -->
-            <div class="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 space-y-1.5">
+            <div class="hidden p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-semibold text-slate-700">कस्टम लोगो इमेज (स्थायी रूपमा १ पटक मात्र सेभ हुने)</label>
                 <button type="button" onclick="clearCustomEmblem()" class="text-[11px] text-crimson hover:underline font-semibold">पूर्वनिर्धारित लोगो</button>
@@ -602,7 +602,7 @@
       </div>
 
       <!-- Separate Document Dates Section -->
-      <div class="doc-card p-5 space-y-3">
+      <div class="hidden doc-card p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div>
             <h2 class="text-base font-bold text-navy flex items-center gap-2">
@@ -689,13 +689,13 @@
               सूचीदर्ता फर्महरू तथा कबोल अंक (कम्तीमा ३ फर्म)
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">नियम १७ अनुसार स्वदेशी मालसामानलाई १५% सम्मको मूल्य प्राथमिकता सम्बन्धी व्यवस्था लागू हुन सक्छ।</p>
-            <label class="mt-2 flex items-start gap-2 text-xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200 cursor-pointer">
+            <label class="hidden mt-2 flex items-start gap-2 text-xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200 cursor-pointer">
               <input id="domesticPreferenceVerified" type="checkbox" class="mt-0.5 accent-navy">
               <span>स्वदेशी उत्पादनको प्रमाण, तुलनाको आधार र यस खरिदमा नियम १७ को १५% प्राथमिकता लागू हुने अवस्था जाँच/पुष्टि गरेको छु। (यो चेक नगरेसम्म प्रणालीले स्वतः स्वदेशी फर्मलाई विजेता बनाउने छैन।)</span>
             </label>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" onclick="openFirmPickerModal()" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-navy text-xs font-semibold rounded-lg transition">
+            <button type="button" onclick="openFirmPickerModal()" class="hidden px-3 py-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-navy text-xs font-semibold rounded-lg transition">
               📋 मास्टर लिस्टबाट फर्म छान्नुहोस्
             </button>
             <button type="button" onclick="addFirmRow()" class="px-3 py-1.5 btn-crimson text-xs font-semibold rounded-lg">
@@ -3121,7 +3121,7 @@
         </table>
         <div class="mt-16 grid grid-cols-2 gap-12 text-center text-xs">
           <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procSec)}</div><div>तयार गर्ने</div></div>
-          <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div><div>स्वीकृत गर्ने</div></div>
+          <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div><div>स्वीकृत गर्ने</div></div>
         </div>
       `;
     }
@@ -3145,10 +3145,15 @@
             प्रस्तुत विषयमा यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार <strong>${escapeHtml(d.procurementTitle)}</strong> कार्यको लागत अनुमान तयार गर्नुपर्ने भएकाले तपसिल बमोजिमका मालसामान/निर्माण कार्य तथा स्पेसिफिकेशनको हालको प्रचलित बजार दररेट उपलब्ध गराई सहयोग गरिदिनुहुन अनुरोध छ।
           </p>
           ${buildItemsTableHTML(true)}
+          <div class="my-4 text-xs sm:text-sm">
+            <p class="font-bold underline mb-1">बोधार्थ / दररेट संकलन गरिने फर्महरू:</p>
+            <ol class="list-decimal list-inside space-y-0.5 pl-1">
+              ${state.firms.slice(0, 3).map(f => `<li>${escapeHtml(f.name || '...................................')}${f.address ? ' — ' + escapeHtml(f.address) : ''}</li>`).join('')}
+            </ol>
+          </div>
           <div class="mt-16 flex justify-end text-sm">
             <div class="text-center w-60">
-              <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div>
-              <div class="text-xs text-gray-600">${escapeHtml(d.officeName)}</div>
+              <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
             </div>
           </div>
         `;
@@ -3186,9 +3191,15 @@
               `).join('')}
             </tbody>
           </table>
+          <div class="my-4 text-xs sm:text-sm">
+            <p class="font-bold underline mb-1">दररेट संकलन गरिएका फर्महरू (कम्तीमा ३ फर्म):</p>
+            <ol class="list-decimal list-inside space-y-0.5 pl-1">
+              ${state.firms.slice(0, 3).map(f => `<li>${escapeHtml(f.name || '...................................')}${f.address ? ' — ' + escapeHtml(f.address) : ''}</li>`).join('')}
+            </ol>
+          </div>
           <div class="mt-16 grid grid-cols-2 gap-12 text-center text-xs">
             <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procSec)}</div><div>संकलन गर्ने</div></div>
-            <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div><div>प्रमाणित गर्ने</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div><div>प्रमाणित गर्ने</div></div>
           </div>
         `;
       }
@@ -3227,7 +3238,7 @@
         </table>
         <div class="mt-16 flex justify-end text-xs text-center">
           <div class="w-60">
-            <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div>
+            <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
             <div>स्वीकृत गर्ने पदाधिकारी</div>
           </div>
         </div>
@@ -3255,7 +3266,7 @@
               विषय : दरभाउपत्र (Quotation / Price) पेश गर्ने बारे।
             </div>
                         <p class="text-sm indent-8 text-justify mt-2">
-              प्रस्तुत विषयमा यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार <strong>${escapeHtml(d.procurementTitle)}</strong> कार्यको लागि ${escapeHtml(rule.rule)} बमोजिम सोझै खरिद गर्नुपर्ने भएकाले तपसिल बमोजिमका मालसामान/निर्माण कार्य तथा स्पेसिफिकेशनको दरभाउ यो पत्र प्राप्त भएको मितिले <strong>${toNepaliDigits(d.rfqDays)} दिनभित्र</strong> यस कार्यालयमा पेश गरिदिनुहुन अनुरोध छ।
+              प्रस्तुत विषयमा यस <strong>${escapeHtml(d.officeName)}</strong> को ${getProgramClause(d)} अनुसार <strong>${escapeHtml(d.procurementTitle)}</strong> कार्यको लागि ${escapeHtml(rule.rule)} बमोजिम सोझै खरिद गर्नुपर्ने भएकाले तपसिल बमोजिमका मालसामान/निर्माण कार्य तथा स्पेसिफिकेशनको दरभाउ यो पत्र प्राप्त भएको मितिले <strong>${d.rfqDays && d.rfqDays !== "___" ? toNepaliDigits(d.rfqDays) : "______"} दिनभित्र</strong> यस कार्यालयमा पेश गरिदिनुहुन अनुरोध छ।
             </p>
             ${buildItemsTableHTML(true)}
             <div class="text-xs space-y-1 mt-3 text-gray-700">
@@ -3265,8 +3276,7 @@
             </div>
             <div class="mt-14 flex justify-end">
               <div class="text-center text-sm w-60">
-                <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div>
-                <div class="text-xs text-gray-600">${escapeHtml(d.officeName)}</div>
+                <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
               </div>
             </div>
           </div>
@@ -3411,7 +3421,7 @@
           <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
             <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procSec)}</div><div>खरिद सदस्य-सचिव</div></div>
             <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml((d.procMembers.split(',')[0] || '').trim())}</div><div>खरिद सदस्य</div></div>
-            <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div><div>खरिद संयोजक / स्वीकृत गर्ने</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div><div>खरिद संयोजक / स्वीकृत गर्ने</div></div>
           </div>
         </div>
       `;
@@ -3486,8 +3496,7 @@
         <p class="text-xs mt-4"><strong>म्याद :</strong> यो आदेश जारी भएको मितिले <strong>${toNepaliDigits(d.deliveryDays)} दिनभित्र</strong> आपूर्ति/कार्य सम्पन्न गर्नुपर्नेछ।</p>
         <div class="mt-16 flex justify-end text-sm">
           <div class="text-center w-60">
-            <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div>
-            <div class="text-xs text-gray-600">${escapeHtml(d.officeName)}</div>
+            <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
           </div>
         </div>
       `;
@@ -3834,7 +3843,7 @@
               <div>मिति : ${escapeHtml(d.dateMarket)}</div>
             </div>
             <div>
-              <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div>
+              <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
               <div>सदर / स्वीकृत गर्ने</div>
               <div>मिति : ${escapeHtml(d.dateMarket)}</div>
             </div>
@@ -3870,7 +3879,7 @@
               <div>मिति : ${escapeHtml(d.dateOrderTippani)}</div>
             </div>
             <div>
-              <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div>
+              <div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div>
               <div>सदर / स्वीकृत गर्ने</div>
               <div>मिति : ${escapeHtml(d.dateOrderTippani)}</div>
             </div>
@@ -3914,7 +3923,7 @@
           <div class="mt-16 grid grid-cols-3 gap-6 text-center text-xs">
             <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml(d.procSec)}</div><div>पेश गर्ने (जिन्सी/प्रशासन)</div></div>
             <div><div class="border-t border-gray-700 pt-1 font-bold">${escapeHtml((d.evalMembers.split(',')[0] || 'लेखा अधिकृत').trim())}</div><div>रूजु गर्ने (लेखा शाखा)</div></div>
-            <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">प्रमुख प्रशासकीय अधिकृत</div><div>स्वीकृत / भुक्तानी आदेश</div></div>
+            <div><div class="border-t border-gray-700 pt-1 font-bold">जय किशोर साह</div><div class="text-xs font-semibold">(प्रमुख प्रशासकीय अधिकृत)</div><div>स्वीकृत / भुक्तानी आदेश</div></div>
           </div>
         </div>
       `;
