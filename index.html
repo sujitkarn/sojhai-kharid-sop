@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="स्थानीय तहका लागि डाइनामिक सोझै खरिद अभिलेख, मास्टर लिस्ट, Excel आयात, GitHub Sync तथा कागजात व्यवस्थापन प्रणाली (SOP - २०८३)" />
-  <title>सोझै खरिद व्यवस्थापन प्रणाली (SOP - २०८३) | डाइनामिक अभिलेख संस्करण</title>
+  <title>बसबरिया गाउँपालिकाको सोझै खरिद व्यवस्थापन प्रणाली (SOP - २०८३) | डाइनामिक अभिलेख संस्करण</title>
   <link rel="icon" type="image/png" href="./Emblem_of_Nepal.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -770,6 +770,9 @@
       <div class="doc-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-l-4 border-l-navy">
         <div id="lowest-summary" class="text-sm text-slate-800 space-y-1"></div>
         <div class="flex flex-wrap gap-2">
+          <button onclick="resetDataEntryForm()" type="button" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition">
+            🔄 रिसेट (सबै खाली गर्नुहोस्)
+          </button>
           <button onclick="saveToStorage(true)" class="px-4 py-2 bg-crimson hover:bg-crimsonDark text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition">
             💾 सेभ गर्नुहोस्
           </button>
@@ -1174,11 +1177,7 @@
         inspMembers: '',
         inspSec: ''
       },
-      firms: [
-        { name: 'श्री सरस्वती स्टेशनरी सप्लायर्स', address: 'मलंगवा-९, सर्लाही', pan: '६०१२३४५६७', phone: '९८४१०००००१', domestic: true },
-        { name: 'श्री जानकी ट्रेडर्स एण्ड अर्डर सप्लायर्स', address: 'भवानीपुर-३, सर्लाही', pan: '६०९८७६५४३', phone: '९८४१०००००२', domestic: false },
-        { name: 'श्री मधेश इन्टरप्राइजेज', address: 'बरहथवा-७, सर्लाही', pan: '६०५५४४३३२', phone: '९८४१०००००३', domestic: false }
-      ],
+      firms: [],
       staff: [
         { name: 'प्रमुख प्रशासकीय अधिकृत', role: 'खरिद समिति संयोजक / स्वीकृत गर्ने', phone: '' },
         { name: 'लेखा अधिकृत', role: 'लेखा शाखा / मूल्याङ्कन सदस्य', phone: '' },
@@ -1659,6 +1658,9 @@
         fiscalYear: g('fiscalYear').value.trim() || '२०८३/०८४',
         budgetCode: g('budgetCode').value.trim(),
         programName: g('programName').value.trim(),
+        planName: g('planName')?.value.trim() || '',
+        planBudget: g('planBudget')?.value.trim() || '',
+        planLevel: g('planLevel')?.value.trim() || '',
         showFyInLetterhead: g('showFyInLetterhead').checked,
         recordStatus: g('recordStatus').value || 'draft',
         docDate: g('docDate').value.trim(),
@@ -1741,8 +1743,11 @@
     function getProgramClause(d) {
       const fy = d.fiscalYear ? `आ.व. ${escapeHtml(d.fiscalYear)}` : 'चालु आ.व.';
       const prog = d.programName ? ` (${escapeHtml(d.programName)})` : '';
+      const level = d.planLevel ? `, ${escapeHtml(d.planLevel)}` : '';
+      const plan = d.planName ? `, योजना: ${escapeHtml(d.planName)}` : '';
+      const budget = d.planBudget ? `, स्वीकृत रकम रु. ${formatCurrency(Number(d.planBudget))}` : '';
       const code = d.budgetCode ? `, खर्च शीर्षक नं. ${escapeHtml(d.budgetCode)}` : '';
-      return `${fy} को स्वीकृत योजना/कार्यक्रम${prog}${code}`;
+      return `${fy} को स्वीकृत योजना/कार्यक्रम${prog}${level}${plan}${budget}${code}`;
     }
 
     // FIXED: Actually respects `domesticPreferenceVerified` checkbox!
@@ -2911,6 +2916,42 @@
       document.getElementById('contractTerms').value = DEFAULT_CONTRACT_TERMS;
       renderAll();
       showToast('सर्तहरू पूर्वनिर्धारित रूपमा रिसेट गरियो।', 'info');
+    }
+
+    function resetDataEntryForm() {
+      if (!confirm('के तपाईं डेटा प्रविष्टिका सबै बक्सहरू खाली गर्न चाहनुहुन्छ?')) return;
+      const ids = [
+        'officeName', 'officeSubName', 'officeAddress', 'officeProvince', 'officeEst', 'officeContact',
+        'fiscalYear', 'programName', 'planName', 'planBudget', 'planLevel',
+        'procurementTitle', 'deliveryDays', 'rfqDays', 'cciAddress',
+        'procChairName', 'procChairPost', 'procChair',
+        'procMembersName', 'procMembersPost', 'procMembers',
+        'procSecName', 'procSecPost', 'procSec',
+        'evalChairName', 'evalChairPost', 'evalChair',
+        'evalMembersName', 'evalMembersPost', 'evalMembers',
+        'evalSecName', 'evalSecPost', 'evalSec',
+        'inspChairName', 'inspChairPost', 'inspChair',
+        'inspMembersName', 'inspMembersPost', 'inspMembers',
+        'inspSecName', 'inspSecPost', 'inspSec',
+        'contractTerms'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      state.items = [{ name: '', spec: '', qty: 1, unit: 'थान', rate: 0 }];
+      state.firms = [
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'rate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' },
+        { name: '', address: '', pan: '', amount: 0, quoteType: 'estimate', domestic: false, chalaniNo: '' }
+      ];
+      renderItemsEditor();
+      renderFirmsEditor();
+      renderAll();
+      showToast('सबै बक्सहरू खाली गरियो।', 'info');
     }
 
     // ==================== TAB 0: REGISTER RENDERER ====================
