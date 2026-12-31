@@ -384,38 +384,10 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <h2 class="text-base font-bold text-navy flex items-center gap-2">
               <span class="w-2 h-5 bg-crimson rounded-full inline-block"></span>
-              कार्यालय तथा योजना / कार्यक्रमको विवरण
+              योजना तथा खरिद कार्यको विवरण
             </h2>
-            <button onclick="saveOfficeAsDefault()" type="button" class="text-[11px] text-navy hover:underline font-semibold">
-              स्थायी सेटिङमा राख्नुहोस्
-            </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">कार्यालयको नाम</label>
-              <input id="officeName" type="text" class="doc-input" value="" placeholder="कार्यालयको नाम">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">कार्यपालिका / उप-शीर्षक</label>
-              <input id="officeSubName" type="text" class="doc-input" value="" placeholder="कार्यपालिका / उप-शीर्षक">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">ठेगाना (स्थानीय तह / टोल)</label>
-              <input id="officeAddress" type="text" class="doc-input" value="" placeholder="ठेगाना">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">प्रदेश</label>
-              <input id="officeProvince" type="text" class="doc-input" value="" placeholder="प्रदेश">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">स्थापना वर्ष (उदा. स्था.:-२०७४)</label>
-              <input id="officeEst" type="text" class="doc-input" value="" placeholder="स्था.:-२०७४">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">इमेल / फोन नं.</label>
-              <input id="officeContact" type="text" class="doc-input" value="" placeholder="इमेल / सम्पर्क नं.">
-            </div>
-
             <!-- Hidden fields to preserve JS compatibility -->
             <input id="budgetCode" type="hidden" value="">
             <input id="showFyInLetterhead" type="checkbox" checked class="hidden">
@@ -423,22 +395,6 @@
             <input id="patraNo" type="hidden" value="">
             <input id="chalaniNo" type="hidden" value="">
             <input id="recordStatus" type="hidden" value="draft">
-
-            <!-- Fiscal Year & Program Fields -->
-            <div class="sm:col-span-2 p-3 bg-amber-50/70 rounded-xl border border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-amber-900 mb-1">आर्थिक वर्ष (आ.व.) *</label>
-                <input id="fiscalYear" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: २०८३/०८४">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-amber-900 mb-1">स्वीकृत योजना / कार्यक्रमको नाम (ऐच्छिक)</label>
-                <input id="programName" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: कार्यालय सञ्चालन तथा प्रशासनिक खर्च">
-              </div>
-              <p class="sm:col-span-2 text-[11px] text-amber-800">
-                पत्र तथा टिप्पणीमा देखिने वाक्यांश: <strong id="program-clause-preview">स्वीकृत योजना/कार्यक्रम</strong> अनुसार...
-              </p>
-            </div>
-
             <!-- Plan Name, Approved Amount, and Level -->
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">योजनाको नाम</label>
@@ -822,6 +778,62 @@
 
     <!-- ================= TAB 12: MASTER LISTS & GITHUB SYNC ================= -->
     <section id="tab-masters" class="tab-content hidden no-print space-y-5">
+      <!-- Office & Fiscal Year Settings -->
+      <div class="doc-card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h2 class="text-base font-bold text-navy flex items-center gap-2">
+              <span class="w-2 h-5 bg-crimson rounded-full inline-block"></span>
+              कार्यालय तथा योजना / कार्यक्रमको विवरण
+            </h2>
+            <button onclick="saveOfficeAsDefault()" type="button" class="text-[11px] text-navy hover:underline font-semibold">
+              स्थायी सेटिङमा राख्नुहोस्
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">कार्यालयको नाम</label>
+              <input id="officeName" type="text" class="doc-input" value="" placeholder="कार्यालयको नाम">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">कार्यपालिका / उप-शीर्षक</label>
+              <input id="officeSubName" type="text" class="doc-input" value="" placeholder="कार्यपालिका / उप-शीर्षक">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ठेगाना (स्थानीय तह / टोल)</label>
+              <input id="officeAddress" type="text" class="doc-input" value="" placeholder="ठेगाना">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">प्रदेश</label>
+              <input id="officeProvince" type="text" class="doc-input" value="" placeholder="प्रदेश">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">स्थापना वर्ष (उदा. स्था.:-२०७४)</label>
+              <input id="officeEst" type="text" class="doc-input" value="" placeholder="स्था.:-२०७४">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">इमेल / फोन नं.</label>
+              <input id="officeContact" type="text" class="doc-input" value="" placeholder="इमेल / सम्पर्क नं.">
+            </div>
+
+            <!-- Fiscal Year & Program Fields -->
+            <div class="sm:col-span-2 p-3 bg-amber-50/70 rounded-xl border border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-amber-900 mb-1">आर्थिक वर्ष (आ.व.) *</label>
+                <input id="fiscalYear" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: २०८३/०८४">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-900 mb-1">स्वीकृत योजना / कार्यक्रमको नाम (ऐच्छिक)</label>
+                <input id="programName" type="text" class="doc-input border-amber-300" value="" placeholder="उदा: कार्यालय सञ्चालन तथा प्रशासनिक खर्च">
+              </div>
+              <p class="sm:col-span-2 text-[11px] text-amber-800">
+                पत्र तथा टिप्पणीमा देखिने वाक्यांश: <strong id="program-clause-preview">स्वीकृत योजना/कार्यक्रम</strong> अनुसार...
+              </p>
+            </div>
+
+          </div>
+      </div>
+
+
         <!-- Committees Details -->
         <div class="doc-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
